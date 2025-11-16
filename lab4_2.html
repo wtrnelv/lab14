@@ -1,0 +1,50 @@
+﻿<!DOCTYPE HTML>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>ЛР14. Завдання 2. Бессараб ПП-26</title>
+</head>
+<body>
+    <p style="text-align: center;">Завдання 2</p>
+    <p>Знайти максимальний елемент та поміняти його місцями з останнім елементом масиву.</p>
+    <script>
+			"use strict";
+
+			function getRandomInt(min, max) {
+				return Math.floor(Math.random() * (max - min + 1)) + min;
+			}
+
+			const ARRAY_SIZE = 15;
+			let arr = [];
+			for (let i = 0; i < ARRAY_SIZE; i++) {
+				arr.push(getRandomInt(10, 100));
+			}
+
+			document.write(`<p><b>Початковий масив:</b> [${arr.join(', ')}]</p>`);
+
+			let maxElement = arr[0];
+			let maxIndex = 0;
+
+			for (let i = 1; i < arr.length; i++) {
+				if (arr[i] > maxElement) {
+					maxElement = arr[i];
+					maxIndex = i;
+				}
+			}
+
+			const lastIndex = arr.length - 1;
+
+			let lastElementValue = arr[lastIndex];
+
+			arr[lastIndex] = maxElement;
+
+			arr[maxIndex] = lastElementValue;
+
+			document.write(`<p>Максимальний елемент: <b>${maxElement}</b> (індекс ${maxIndex})</p>`);
+			document.write(`<p><b>Масив після обміну:</b> [${arr.join(', ')}]</p>`);
+
+			document.write(`<p style="color: black;">Результат обміну: arr[${lastIndex}] = ${arr[lastIndex]}</p>`);
+
+    </script>
+</body>
+</html>
